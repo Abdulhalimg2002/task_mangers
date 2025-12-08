@@ -86,7 +86,7 @@ const {
   const registerrender=registerInputs.map(({name,validation,placeholder,type,label,id},idx)=>{
     return(
       <Field key={idx}>
-              <FieldLabel htmlFor={id}>{label}</FieldLabel>
+              <FieldLabel className="text-white"  htmlFor={id}>{label}</FieldLabel>
               <Input id={id}  type={type} placeholder={placeholder}  {...register(name, validation)}  />
               {errors[name] && <InputErrorMessage msg={errors[name]?.message} />}
             </Field>
@@ -94,10 +94,13 @@ const {
     )
   })
   return (
-    <Card {...props}>
-      <CardHeader>
-        <CardTitle>Create an account</CardTitle>
-        <CardDescription>
+    <>
+
+  
+    <Card {...props} className="bg-[#000000] border-[#471396] shadow-[#471396] shadow-xl " >
+      <CardHeader >
+        <CardTitle className="text-white">Create an account</CardTitle>
+        <CardDescription className="text-white">
           Enter your information below to create your account
         </CardDescription>
       </CardHeader>
@@ -109,12 +112,12 @@ const {
            
             <FieldGroup>
               <Field>
-              <Button  isLoading={isLoading}>
+              <Button className="bg-[#471396]"  isLoading={isLoading}>
           {isLoading ? "Loading... " : "Register"}
         </Button>
                 
-                <FieldDescription className="px-6 text-center">
-                  Already have an account? <Link to={"/login"}>Sign in</Link>
+                <FieldDescription className="px-6 text-center text-white">
+                  Already have an account? <Link to={"/login"} ><span className="hover:text-[#065084] underline">Sign in</span></Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
@@ -122,6 +125,7 @@ const {
         </form>
       </CardContent>
     </Card>
+    </>
   )
 }
 

@@ -83,78 +83,97 @@ finally {
     return(
 
         <div>
-             <div className="sm:block">
-                <Table>
-                    <TableHeader>
-            <TableRow>
-              <TableHead className="w-[100px]">ID</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>des</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Action</TableHead>
-            </TableRow>
-          </TableHeader>
-           <TableBody>
-          {tasksData?.tasks?.length ? (tasksData.tasks.map((mytask:Mytask)=>(
-<TableRow key={mytask.id}>
-                  <TableCell data-label="ID" className="font-medium">{mytask.id}</TableCell>
-                  <TableCell data-label="Title">{mytask.title}</TableCell>
-                   <TableCell data-label="des">{mytask.description}</TableCell>
-                  <TableCell data-label="Status">{mytask.task_status}</TableCell>
-                  <TableCell data-label="Action">
-                    <div className="flex items-center justify-end w-full space-x-3">
-                      <Button variant="default" onClick={() => onOpenEditModal(mytask)} size="sm" >
-                        Edit
-                      </Button>
-                     
-                    </div>
-                  </TableCell>
-                </TableRow>
 
-          ))): (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center py-4">
-                  No tasks found
-                </TableCell>
-              </TableRow>
-             
-            )}
-             </TableBody>
+  {/* Desktop Table */}
+  <div className="hidden sm:block">
+    <div className="w-full overflow-x-auto mt-2 lg:m-10    ">
+  <Table className="min-w-[600px] ">
+    <TableHeader>
+      <TableRow>
+        <TableHead className="w-[100px]">ID</TableHead>
+        <TableHead>Title</TableHead>
+        <TableHead>Description</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead className="text-right">Action</TableHead>
+      </TableRow>
+    </TableHeader>
 
-                </Table>
-             </div>
-             {/* Edit Modal */}
-      <Modal isOpen={isEditModalOpen} closeModal={onCloseEditModal} title="Edit task">
-        <form onSubmit={handleSubmit(onSubmitUt)} className="space-y-3">
-         <Select onValueChange={(value) => setValue("task_status", value)} value={selectedUser || ""}>
-                  <SelectTrigger className="w-[180px]">
-                    <SelectValue  />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pending">Pending</SelectItem>
-  <SelectItem value="in-progress">In Progress</SelectItem>
-  <SelectItem value="success">Success</SelectItem>
-                    
-                  </SelectContent>
-                 
-                </Select>
-                
-                
+    <TableBody>
+      {tasksData?.tasks?.length ? (
+        tasksData.tasks.map((mytask: Mytask) => (
+          <TableRow key={mytask.id}>
+            <TableCell>{mytask.id}</TableCell>
+            <TableCell>{mytask.title}</TableCell>
+            <TableCell>{mytask.description}</TableCell>
+            <TableCell>{mytask.task_status}</TableCell>
+            <TableCell>
+              <div className="flex items-center justify-end gap-3">
+                <Button size="sm" className="bg-green-400" onClick={() => onOpenEditModal(mytask)}>
+                  Edit
+                </Button>
+              </div>
+            </TableCell>
+          </TableRow>
+        ))
+      ) : (
+        <TableRow>
+          <TableCell colSpan={5} className="text-center py-4">
+            No tasks found
+          </TableCell>
+        </TableRow>
+      )}
+    </TableBody>
+  </Table>
+</div>
+  </div>
 
-
-
-          <div className="flex items-center space-x-3 mt-4">
-            <Button className="bg-blue-600" isLoading={isUpdating}>
-              Update
-            </Button>
-            <Button type="button" className="bg-red-700" onClick={onCloseEditModal}>
-              Cancel
-            </Button>
+  {/* Mobile Cards */}
+  <div className="sm:hidden space-y-4 p-2">
+    {tasksData?.tasks?.length ? (
+      tasksData.tasks.map((mytask: Mytask) => (
+        <div key={mytask.id} className="bg-black shadow rounded-lg p-4 text-white">
+          <div className="space-y-1">
+            <p><span className="font-semibold">ID:</span> {mytask.id}</p>
+            <p><span className="font-semibold">Title:</span> {mytask.title}</p>
+            <p><span className="font-semibold">Description:</span> {mytask.description}</p>
+            <p><span className="font-semibold">Status:</span> {mytask.task_status}</p>
           </div>
-        </form>
-      </Modal>
-        
+
+          <div className="flex justify-end gap-2 mt-3">
+            <Button size="sm" onClick={() => onOpenEditModal(mytask)}>Edit</Button>
+          </div>
         </div>
+      ))
+    ) : (
+      <p className="text-center text-white">No tasks found</p>
+    )}
+  </div>
+
+  {/* Edit Modal */}
+  <Modal isOpen={isEditModalOpen} closeModal={onCloseEditModal} title="Edit task">
+    <form onSubmit={handleSubmit(onSubmitUt)} className="space-y-3">
+
+      <Select onValueChange={(value) => setValue("task_status", value)} value={selectedUser || ""}>
+        <SelectTrigger className="w-full text-white">
+          <SelectValue placeholder="Choose status" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="pending">Pending</SelectItem>
+          <SelectItem value="in-progress">In Progress</SelectItem>
+          <SelectItem value="success">Success</SelectItem>
+        </SelectContent>
+      </Select>
+
+      <div className="flex justify-end gap-3 mt-4">
+        <Button className="bg-blue-600" isLoading={isUpdating}>Update</Button>
+        <Button type="button" className="bg-red-700" onClick={onCloseEditModal}>Cancel</Button>
+      </div>
+
+    </form>
+  </Modal>
+
+</div>
+
     )
 }
 export default Home;

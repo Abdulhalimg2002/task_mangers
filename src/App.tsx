@@ -8,9 +8,10 @@ function App() {
 
   return (
     <>
-    <main>
+    <main >
       <RouterProvider router={router}  />
        <Toaster />
+       
       
     </main>
     </>

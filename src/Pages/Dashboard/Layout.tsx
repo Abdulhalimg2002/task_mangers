@@ -12,11 +12,11 @@ const layout=()=>{
   
     return(
       
-        <SidebarProvider>
+        <SidebarProvider className="">
           
       <AppSidebar />
-      <SidebarInset>
-            <header className="flex h-16 shrink-0 items-center gap-2 border-b">
+      <SidebarInset >
+            <header className="flex h-16 shrink-0 items-center gap-2 border-b border-[#090040] bg-[#090040]">
           <div className="flex items-center gap-2 px-3">
             <SidebarTrigger children={undefined}   />
 
@@ -24,7 +24,10 @@ const layout=()=>{
             
           </div>
         </header>
-        <Outlet />
+        <main className="min-h-screen bg-[#03346E] text-white">
+        <Outlet  />
+        </main>
+      
       </SidebarInset>
     </SidebarProvider>
     )

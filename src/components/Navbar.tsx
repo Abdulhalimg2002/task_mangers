@@ -32,9 +32,9 @@ const Navbar = () => {
         {/* Desktop Menu */} 
         <div className="hidden md:flex">
           <NavigationMenu>
-            <NavigationMenuList>
+            <NavigationMenuList className="text-white ">
               <NavigationMenuItem>
-             <NavigationMenuLink href="/" > Home</NavigationMenuLink>
+             <NavigationMenuLink href="/"  > Home</NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>

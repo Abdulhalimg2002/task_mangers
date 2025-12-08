@@ -39,17 +39,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   };
 
   return (
-    <Sidebar {...props}>
-      <SidebarHeader>
+    <Sidebar {...props} className="border-[#090040]">
+      <SidebarHeader className="bg-[#090040] ">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
+            <SidebarMenuButton size="lg"  asChild>
               <a href="#">
                 <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                   <User className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">{username}</span>
+                  <span className="font-medium text-white">{username}</span>
                 </div>
               </a>
             </SidebarMenuButton>
@@ -57,13 +57,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="bg-[#090040] ">
         <SidebarGroup>
           <SidebarMenu>
             {data.navMain.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild>
-                  <Link to={item.url} className="font-medium">
+                  <Link to={item.url} className="font-medium text-white">
                     {item.title}
                   </Link>
                 </SidebarMenuButton>
@@ -71,8 +71,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             ))}
 
             <Button
-              size="sm"
-              className="bg-indigo-500 text-white p-2 rounded-md cursor-pointer mt-2"
+            variant={"loout"}
+              size={"default"}
+             
               onClick={onLogout}
             >
               Logout

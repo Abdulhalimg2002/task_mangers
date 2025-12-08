@@ -7,7 +7,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, IProps>(
     return (
       <textarea
         ref={ref}
-        className="border-[1] border-gray-300 shadow-md  rounded-lg px-3 py-3 text-md w-full bg-transparent"
+        className=" border border-white shadow-md text-white  rounded-lg px-3 py-3 text-md w-full placeholder:text-white"
         rows={6}
         {...rest}
       />

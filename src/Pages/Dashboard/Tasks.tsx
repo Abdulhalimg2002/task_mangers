@@ -205,7 +205,7 @@ const Tasks = () => {
 
   if (isLoading)
     return (
-      <div className="space-y-1 p-3">
+      <div className="space-y-1 p-3 bg-[#03346E]">
         {Array.from({ length: 3 }).map((_, idx) => (
           <Skeleton key={idx} />
         ))}
@@ -213,36 +213,34 @@ const Tasks = () => {
     );
 
   return (
-    <div>
 
-      <div className="flex w-fit mx-auto my-10 gap-x-2">
-        <Button onClick={onOpenAddModal} variant="default" size="sm">
-          Add new task
-        </Button>
-        <Select value={sortBy} onValueChange={onChangeSortBy}>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Sort by" />
-  </SelectTrigger>
+<main className="min-h-screen bg-[#03346E] text-white">
 
-  <SelectContent>
-    <SelectItem value="ASC">Oldest</SelectItem>
-    <SelectItem value="DESC">Latest</SelectItem>
-  </SelectContent>
-</Select>
-<Select value={String(pageSize)} onValueChange={onChangePageSize}>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Page Size" />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectItem value="10">10</SelectItem>
-    <SelectItem value="50">50</SelectItem>
-    <SelectItem value="100">100</SelectItem>
-  </SelectContent>
-</Select>
+      <div className="flex flex-col sm:flex-row w-full justify-center sm:justify-start mx-auto my-4 gap-2">
+  <Button onClick={onOpenAddModal} className="bg-blue-600" size="sm" >
+    Add new task
+  </Button>
+  <Select value={sortBy}  onValueChange={onChangeSortBy}>
+    <SelectTrigger className="w-full sm:w-[180px]">
+      <SelectValue placeholder="Sort by" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="ASC">Oldest</SelectItem>
+      <SelectItem value="DESC">Latest</SelectItem>
+    </SelectContent>
+  </Select>
+  <Select value={String(pageSize)} onValueChange={onChangePageSize}>
+    <SelectTrigger className="w-full sm:w-[180px]">
+      <SelectValue placeholder="Page Size" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="10">10</SelectItem>
+      <SelectItem value="50">50</SelectItem>
+      <SelectItem value="100">100</SelectItem>
+    </SelectContent>
+  </Select>
+</div>
 
-
-       
-      </div>
 
       {/* Desktop Table */}
       <div className="hidden sm:block">
@@ -267,10 +265,10 @@ const Tasks = () => {
                   <TableCell data-label="Status">{task.task_status}</TableCell>
                   <TableCell data-label="Action">
                     <div className="flex items-center justify-end w-full space-x-3">
-                      <Button variant="default" size="sm" onClick={() => onOpenEditModal(task)}>
+                      <Button variant="default" className="bg-green-700" size="sm" onClick={() => onOpenEditModal(task)}>
                         Edit
                       </Button>
-                      <Button variant="default" size="sm" onClick={() => openConfirmModal(task)}>Remove</Button>
+                      <Button variant="default" className="bg-red-700" size="sm" onClick={() => openConfirmModal(task)}>Remove</Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -287,42 +285,33 @@ const Tasks = () => {
       </div>
 
       {/* Mobile Cards */}
-      <div className="sm:hidden space-y-4">
-        {tasksData?.data?.length ? (
-          tasksData.data.map((task: ITask) => (
-            <div key={task.id} className="bg-white rounded-lg shadow p-4 border">
-              <div className="space-y-2">
-                <div>
-                  <span className="font-medium text-muted-foreground">ID: </span>
-                  <span className="font-medium">{task.id}</span>
-                </div>
-                <div>
-                  <span className="font-medium text-muted-foreground">Title: </span>
-                  <span>{task.title}</span>
-                </div>
-                <div>
-                  <span className="font-medium text-muted-foreground">User: </span>
-                  <span>{task.user?.username || "No user"}</span>
-                </div>
-                <div>
-                  <span className="font-medium text-muted-foreground">Status: </span>
-                  <span>{task.task_status}</span>
-                </div>
-                <div className="flex items-center justify-end space-x-3 pt-2">
-                  <Button variant="default" size="sm" onClick={() => onOpenEditModal(task)}>
-                    Edit
-                  </Button>
-                  <Button variant="default" size="sm">Remove</Button>
-                </div>
-              </div>
-            </div>
-          ))
-        ) : (
-          <div className="text-center py-4">
-            No tasks found
-          </div>
-        )}
+    <div className="sm:hidden space-y-4 px-2">
+  {tasksData?.data?.length ? (
+    tasksData.data.map((task: ITask) => (
+      <div
+        key={task.id}
+        className="bg-[#0C0C0C] rounded-lg shadow p-4 border border-gray-700 text-white"
+      >
+        <div className="space-y-1 text-sm leading-5">
+          <div><span className="font-semibold text-gray-300">ID: </span>{task.id}</div>
+          <div><span className="font-semibold text-gray-300">Title: </span>{task.title}</div>
+          <div><span className="font-semibold text-gray-300">User: </span>{task.user?.username || "No user"}</div>
+          <div><span className="font-semibold text-gray-300">Status: </span>{task.task_status}</div>
+        </div>
+
+        <div className="flex justify-end gap-2 mt-3">
+          <Button className="bg-green-700" size="sm" onClick={() => onOpenEditModal(task)}>Edit</Button>
+          <Button className="bg-red-700" size="sm" onClick={() => openConfirmModal(task)}>Remove</Button>
+        </div>
       </div>
+    ))
+  ) : (
+    <div className="text-center py-4 text-white">No tasks found</div>
+  )}
+</div>
+
+
+
             {data?.meta && (
   <Paginator
     isLoading={isLoading || isFetching}
@@ -392,8 +381,8 @@ const Tasks = () => {
 
               ) : name === "userId" ? (
                 <Select onValueChange={(value) => setValue("userId", value)} value={selectedUser || ""}>
-                  <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Select a User" />
+                  <SelectTrigger className="w-[180px] text-white  ">
+                    <SelectValue  className="text-white" placeholder="Select a User" />
                   </SelectTrigger>
                   <SelectContent>
                     {users
@@ -442,7 +431,7 @@ const Tasks = () => {
       </Modal>
 
 
-    </div>
+    </main>
   );
 };
 

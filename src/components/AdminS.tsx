@@ -57,25 +57,26 @@ const successCount = tasksData?.data?.filter((t: any) => t.task_status === "succ
         
           <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
      {cards.map((cards,index)=>(
-            <Card className="@container/card">
-        <CardHeader>
-        
-          <CardDescription>{cards.title}</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-        {cards.count}
-          
-          </CardTitle>
-           <CardAction>
-            {cards.icon}
-            
-             
-              
-            
-          </CardAction>
-         
-        </CardHeader> 
-   
-      </Card>
+      <Card
+  key={index}
+  className="@container/card bg-[#0C0C0C] text-white shadow-lg border border-gray-800 rounded-2xl  bg-none!"
+>
+  <CardHeader>
+    <CardDescription className="text-gray-400">
+      {cards.title}
+    </CardDescription>
+
+    <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+      {cards.count}
+    </CardTitle>
+
+    <CardAction className="text-white">
+      {cards.icon}
+    </CardAction>
+  </CardHeader>
+</Card>
+
+
           ))}
    
      

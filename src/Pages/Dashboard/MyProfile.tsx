@@ -107,25 +107,26 @@ const MyProfile = () => {
   );
 
   return (
-    <div className="flex justify-center mt-10">
-      <Card className="w-full max-w-md">
+    <div  >
+    <div className="flex justify-center mt-10  ">
+      <Card className="w-full max-w-md bg-[#000000] border-[#000000] text-white">
         <CardHeader>
-          <CardTitle>My Profile</CardTitle>
+          <CardTitle className="text-white">My Profile</CardTitle>
           <CardAction>
-            <Button  onClick={() => onOpenEditModal(userData.user)} variant="outline" size="sm">
+            <Button  onClick={() => onOpenEditModal(userData.user)} className="bg-green-600" size="sm">
               Edit User
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
+          <div className="space-y-4 ">
             <div>
-              <p className="text-sm font-medium text-muted-foreground mb-1">Username</p>
-              <p className="text-lg font-semibold text-primary">{username}</p>
+              <p className="text-sm font-medium  mb-1 text-white">Username</p>
+              <p className="text-lg font-semibold text-white">{username}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground mb-1">Email</p>
-              <p className="text-lg font-semibold text-primary">{email}</p>
+              <p className="text-sm font-medium text-white mb-1">Email</p>
+              <p className="text-lg font-semibold text-white">{email}</p>
             </div>
           </div>
         </CardContent>
@@ -151,6 +152,7 @@ const MyProfile = () => {
           </div>
         </form>
       </Modal>
+    </div>
     </div>
   );
 };

@@ -91,7 +91,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
   const loginRender = loginInputs.map(
     ({ name, placeholder, type, label, id, validation }, idx) => (
       <Field key={idx}>
-        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        <FieldLabel className="text-white" htmlFor={id}>{label}</FieldLabel>
         <Input
           id={id}
           type={type}
@@ -105,10 +105,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
+      <Card className="bg-[#000000] border-[#471396] shadow-[#471396] shadow-xl ">
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-white">Login to your account</CardTitle>
+          <CardDescription className="text-white">
             Enter your email or username below to login
           </CardDescription>
         </CardHeader>
@@ -118,11 +118,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
               {loginRender}
 
               <Field>
-                <Button type="submit" isLoading={isLoading}>
+                <Button className="bg-[#471396]" type="submit" isLoading={isLoading}>
                   Login
                 </Button>
-                <FieldDescription className="text-center">
-                  Don&apos;t have an account? <Link to="/signup">Sign up</Link>
+                <FieldDescription className="text-center text-white">
+                  Don&apos;t have an account? <Link to="/signup"><span className="hover:text-[#065084] underline"> Sign up</span></Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
